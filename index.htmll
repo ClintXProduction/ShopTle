@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clint & Friends: Siomai & Juice Co.</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bamboo: {
+                            700: '#3A5A40',
+                            800: '#2C4431',
+                            900: '#1A2E1E',
+                        },
+                        calamansi: {
+                            100: '#F4F7E6',
+                            200: '#E9F1CE',
+                            400: '#C5E063',
+                            500: '#B0CE42',
+                            600: '#8FA82E',
+                        },
+                        chili: {
+                            50: '#FDF2F1',
+                            100: '#FCE8E6',
+                            500: '#E85D45',
+                            600: '#D92B11',
+                            700: '#B5210A',
+                        },
+                        cream: {
+                            50: '#FAF6EE',
+                            100: '#F3EAD8',
+                            200: '#E7D8C1',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Inter", system-ui, -apple-system, sans-serif'],
+                        sans: ['"Inter", system-ui, -apple-system, sans-serif'],
+                    },
+                    boxShadow: {
+                        'street': '0 10px 25px -5px rgba(217, 43, 17, 0.12), 0 8px 10px -6px rgba(217, 43, 17, 0.08)',
+                        'card': '0 4px 20px -2px rgba(66, 44, 28, 0.08)',
+                    },
+                    zIndex: {
+                        '60': '60',
+                        '70': '70',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        button, a, select, input, textarea {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-bamboo-900 font-sans antialiased selection:bg-calamansi-400 selection:text-bamboo-900">
+
+    <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 py-3">
+                <!-- Logo & Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-chili-600 flex items-center justify-center font-display font-extrabold text-xl text-white shadow-md group-hover:scale-105 transition-transform">
+                        C&F
+                    </div>
+                    <div>
+                        <h1 class="font-display font-extrabold text-lg sm:text-xl text-bamboo-900 leading-tight">Clint & Friends</h1>
+                        <p class="text-xs font-bold text-chili-600 tracking-wider uppercase">Siomai & Juice Co.</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-6 font-bold text-sm text-bamboo-800">
+                    <a href="#menu" onclick="filterMenu('all')" class="hover:text-chili-600 transition-colors">Full Menu</a>
+                    <a href="#menu" onclick="filterMenu('combos')" class="hover:text-chili-600 transition-colors">Sulit Combos</a>
+                    <a href="#about" class="hover:text-chili-600 transition-colors">Why Clint & Friends</a>
+                    <a href="#visit" class="hover:text-chili-600 transition-colors">Location</a>
+                </nav>
+
+                <!-- Action Buttons: Track Order, Cart, Admin & Mobile Toggle -->
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="openTrackerModal()" aria-label="Track Your Order" class="hidden sm:inline-flex items-center gap-1.5 bg-cream-100 hover:bg-calamansi-100 text-bamboo-900 border border-cream-200 font-bold text-xs sm:text-sm px-3 py-2.5 rounded-2xl transition-all cursor-pointer">
+                        <svg class="w-4 h-4 text-chili-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                        </svg>
+                        <span>Track Order</span>
+                        <span id="nav-active-orders-dot" class="hidden w-2 h-2 rounded-full bg-chili-600 animate-pulse"></span>
+                    </button>
+
+                    <button type="button" onclick="toggleCartDrawer(true)" aria-label="Open Order Bag" class="relative inline-flex items-center gap-1.5 bg-chili-600 hover:bg-chili-700 active:scale-95 text-white font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-2xl shadow-md transition-all cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span class="hidden sm:inline">My Order</span>
+                        <span id="nav-cart-badge" class="bg-calamansi-400 text-bamboo-900 text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center transition-transform">
+                            0
+                        </span>
+                    </button>
+
+                    <button type="button" onclick="openAdminPortal()" aria-label="Staff Admin Panel" title="Staff Admin Panel" class="inline-flex items-center gap-1.5 bg-bamboo-900 hover:bg-chili-600 text-cream-100 font-bold text-xs px-3 py-2.5 rounded-2xl shadow-xs transition-all cursor-pointer">
+                        <svg class="w-4 h-4 text-calamansi-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Admin</span>
+                    </button>
+
+                    <!-- Mobile Hamburger Menu Button -->
+                    <button type="button" onclick="toggleMobileNav()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-2xl bg-cream-100 text-bamboo-900 hover:bg-cream-200 transition-colors cursor-pointer">
+                        <svg id="mobile-menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Collapsible Nav Drawer -->
+            <div id="mobile-nav" class="hidden md:hidden pb-5 pt-2 border-t border-cream-200 flex flex-col gap-2">
+                <a href="#menu" onclick="filterMenu('all'); toggleMobileNav()" class="px-4 py-3 rounded-2xl font-bold text-bamboo-900 hover:bg-cream-100 block">🍽️ Full Menu</a>
+                <a href="#menu" onclick="filterMenu('combos'); toggleMobileNav()" class="px-4 py-3 rounded-2xl font-bold text-bamboo-900 hover:bg-cream-100 block">🔥 Sulit Combos</a>
+                <a href="#about" onclick="toggleMobileNav()" class="px-4 py-3 rounded-2xl font-bold text-bamboo-900 hover:bg-cream-100 block">⭐ Why Clint & Friends</a>
+                <a href="#visit" onclick="toggleMobileNav()" class="px-4 py-3 rounded-2xl font-bold text-bamboo-900 hover:bg-cream-100 block">📍 Stall Location & Hours</a>
+                <button type="button" onclick="toggleMobileNav(); openTrackerModal()" class="px-4 py-3 rounded-2xl font-extrabold text-chili-600 hover:bg-chili-50 text-left w-full cursor-pointer flex items-center gap-2">
+                    <span>🛵 Track Order Status</span>
+                </button>
+                <button type="button" onclick="toggleMobileNav(); openAdminPortal()" class="px-4 py-3 rounded-2xl font-extrabold text-bamboo-900 bg-calamansi-100 hover:bg-calamansi-400 text-left w-full cursor-pointer flex items-center gap-2">
+                    <span>🔐 Staff Admin Dashboard</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden pt-10 pb-16 sm:py-24 bg-gradient-to-b from-cream-100 to-cream-50 border-b border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Hero Left Text -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-calamansi-100 border border-calamansi-400/60 px-3.5 py-1.5 rounded-full mb-6 shadow-xs">
+                        <span class="text-lg">🥟🍋</span>
+                        <span class="text-xs sm:text-sm font-extrabold text-bamboo-900 uppercase tracking-wider">Tabaco City's Ultimate Siomai & Juice Fix</span>
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-bamboo-900 leading-[1.1] mb-5">
+                        Steaming Hot Siomai <br class="hidden sm:inline"><span class="text-chili-600">& Ice-Cold Juices!</span>
+                    </h2>
+
+                    <p class="text-bamboo-700 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Hand-wrapped meaty pork, beef, and shrimp dumplings paired with real squeezed native calamansi and sweet mango shakes. Overflowing chili garlic included!
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#menu" class="bg-chili-600 hover:bg-chili-700 active:scale-95 text-white font-extrabold text-base px-8 py-4 rounded-2xl shadow-street transition-all flex items-center gap-2">
+                            <span>Explore Menu & Order</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                        <button type="button" onclick="openTrackerModal()" class="bg-white hover:bg-cream-100 text-bamboo-900 border-2 border-cream-200 font-extrabold text-base px-6 py-4 rounded-2xl shadow-sm transition-all cursor-pointer">
+                            Track My Order
+                        </button>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-cream-200/80 flex items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm font-bold text-bamboo-800">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                            <span>Open Today 10 AM – 9 PM</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span>📍 Plaza Rizal, Tabaco City</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Illustration Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Floating Badge -->
+                        <div class="pointer-events-none absolute -top-4 -left-2 sm:-left-5 z-10 bg-white border-2 border-calamansi-400 rounded-2xl px-4 py-2.5 shadow-lg flex items-center gap-2.5 transform -rotate-3">
+                            <span class="text-2xl">🌶️</span>
+                            <div>
+                                <p class="text-xs font-extrabold text-chili-600 uppercase tracking-wide">Unli Chili Garlic</p>
+                                <p class="text-xs font-bold text-bamboo-800">Homemade & Extra Crunchy!</p>
+                            </div>
+                        </div>
+
+                        <!-- Main Illustrated Platter Card -->
+                        <div class="bg-gradient-to-br from-chili-600 via-chili-500 to-orange-500 rounded-3xl p-6 sm:p-8 shadow-2xl text-white relative overflow-hidden">
+                            <div class="pointer-events-none absolute inset-0 opacity-10" style="background-image: radial-gradient(#fff 2px, transparent 2px); background-size: 18px 18px;"></div>
+                            
+                            <div class="relative z-10 flex flex-col items-center">
+                                <svg class="pointer-events-none w-64 h-56 sm:w-72 sm:h-64 drop-shadow-xl" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Bamboo Steamer Base -->
+                                    <ellipse cx="160" cy="210" rx="105" ry="30" fill="#D97706" stroke="#78350F" stroke-width="4"/>
+                                    <path d="M55 210V160C55 143.4 100 130 160 130C220 130 265 143.4 265 160V210" fill="#F59E0B" stroke="#78350F" stroke-width="4"/>
+                                    <ellipse cx="160" cy="160" rx="105" ry="30" fill="#FBBF24" stroke="#78350F" stroke-width="4"/>
+                                    <!-- Steamer Lid Slightly Ajar -->
+                                    <path d="M70 120C70 100 110 85 160 85C210 85 250 100 250 120C250 130 210 138 160 138C110 138 70 130 70 120Z" fill="#D97706" stroke="#78350F" stroke-width="4"/>
+                                    <circle cx="160" cy="80" r="14" fill="#F59E0B" stroke="#78350F" stroke-width="3"/>
+                                    <!-- Steamy Dumplings Inside -->
+                                    <circle cx="120" cy="155" r="22" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/>
+                                    <circle cx="185" cy="150" r="24" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/>
+                                    <circle cx="155" cy="175" r="22" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/>
+                                    <!-- Cute Juice Cup beside steamer -->
+                                    <rect x="235" y="145" width="55" height="75" rx="10" fill="#ECFCCB" stroke="#65A30D" stroke-width="3"/>
+                                    <path d="M250 145L265 110" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+                                    <circle cx="265" cy="105" r="8" fill="#15803D"/>
+                                </svg>
+
+                                <div class="w-full bg-bamboo-900/30 backdrop-blur-xs rounded-2xl p-3.5 mt-2 flex items-center justify-between border border-white/20">
+                                    <div>
+                                        <p class="text-xs uppercase tracking-wider text-calamansi-200 font-bold">Barkada Favorite</p>
+                                        <p class="font-display font-bold text-lg">Barkada Sulit Box (16 pcs + 4 Drinks)</p>
+                                    </div>
+                                    <button type="button" onclick="addToCart('combo-barkada')" class="bg-calamansi-400 hover:bg-calamansi-500 text-bamboo-900 font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-md transition-transform active:scale-95 shrink-0 cursor-pointer">
+                                        + ₱240
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE MENU SECTION ==================== -->
+    <section id="menu" class="py-14 sm:py-20 bg-cream-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-chili-600 bg-chili-50 px-3 py-1 rounded-full border border-chili-100">Fresh Off The Steamer</span>
+                <h3 class="font-display font-extrabold text-3xl sm:text-4xl text-bamboo-900 mt-3 mb-3">
+                    Our Street-Food Menu
+                </h3>
+                <p class="text-bamboo-700 text-sm sm:text-base">
+                    Every order of siomai comes with complimentary toyomansi and our famous homemade chili garlic sauce.
+                </p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10">
+                <button type="button" onclick="filterMenu('all')" id="tab-all" class="menu-tab active px-5 py-2.5 rounded-2xl font-bold text-sm transition-all cursor-pointer bg-chili-600 text-white shadow-md">
+                    🍽️ All Favorites
+                </button>
+                <button type="button" onclick="filterMenu('siomai')" id="tab-siomai" class="menu-tab px-5 py-2.5 rounded-2xl font-bold text-sm transition-all cursor-pointer bg-white text-bamboo-800 border border-cream-200 hover:border-chili-500">
+                    🥟 Steamed Siomai
+                </button>
+                <button type="button" onclick="filterMenu('juice')" id="tab-juice" class="menu-tab px-5 py-2.5 rounded-2xl font-bold text-sm transition-all cursor-pointer bg-white text-bamboo-800 border border-cream-200 hover:border-chili-500">
+                    🥤 Refreshing Juices
+                </button>
+                <button type="button" onclick="filterMenu('combos')" id="tab-combos" class="menu-tab px-5 py-2.5 rounded-2xl font-bold text-sm transition-all cursor-pointer bg-white text-bamboo-800 border border-cream-200 hover:border-chili-500">
+                    🔥 Sulit Combos
+                </button>
+            </div>
+
+            <!-- Menu Cards Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WHY US ==================== -->
+    <section id="about" class="py-14 sm:py-20 bg-cream-100 border-y border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-bamboo-700 bg-calamansi-100 px-3 py-1 rounded-full border border-calamansi-400/50">The Clint & Friends Promise</span>
+                <h3 class="font-display font-extrabold text-3xl sm:text-4xl text-bamboo-900 mt-3">
+                    Why Everyone Keeps Coming Back
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl p-7 shadow-card border border-cream-200">
+                    <div class="w-12 h-12 rounded-2xl bg-chili-100 text-chili-600 flex items-center justify-center text-2xl mb-4">
+                        🥟
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-bamboo-900 mb-2">100% Meaty, Zero Extenders</h4>
+                    <p class="text-sm text-bamboo-700 leading-relaxed">
+                        Hand-wrapped every morning with pure seasoned pork, beef, and shrimp—steamed in real bamboo baskets so every bite stays juicy.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 shadow-card border border-cream-200">
+                    <div class="w-12 h-12 rounded-2xl bg-calamansi-100 text-calamansi-600 flex items-center justify-center text-2xl mb-4">
+                        🍋
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-bamboo-900 mb-2">Real Squeezed Juices</h4>
+                    <p class="text-sm text-bamboo-700 leading-relaxed">
+                        Never artificial powder! We squeeze fresh native calamansi and blend ripe Philippine mangoes daily for maximum ice-cold refreshment.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 shadow-card border border-cream-200">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl mb-4">
+                        🌶️
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-bamboo-900 mb-2">Legendary Chili Garlic</h4>
+                    <p class="text-sm text-bamboo-700 leading-relaxed">
+                        Slow-toasted golden garlic flakes infused in smoky chili oil. Scoop as much as you dare—our toyomansi bar is always overflowing!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="visit" class="bg-bamboo-900 text-cream-100 pt-14 pb-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-bamboo-800">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-chili-600 flex items-center justify-center font-display font-bold text-lg text-white">
+                            C&F
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-xl text-white leading-none">Clint & Friends</h4>
+                            <p class="text-xs text-calamansi-400 font-bold uppercase tracking-wider mt-0.5">Siomai & Juice Co.</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-cream-200/80 leading-relaxed">
+                        Bringing barkada-approved steamed dumplings and ice-cold fruit refreshers to the heart of Tabaco City.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-lg text-white mb-3">Stall Location</h4>
+                    <p class="text-sm text-cream-200/85 leading-relaxed">
+                        📍 Plaza Rizal Food Strip, Cor. Ziga Ave.<br>
+                        Tabaco City, Albay 4511, Philippines
+                    </p>
+                    <p class="text-xs text-calamansi-400 font-bold mt-2">
+                        🛵 Free local delivery within 2km for orders ₱150+!
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-lg text-white mb-3">Steaming Hours</h4>
+                    <ul class="text-sm text-cream-200/85 space-y-1.5">
+                        <li class="flex justify-between"><span>Mon – Sat:</span> <span class="font-bold text-white">10:00 AM – 9:00 PM</span></li>
+                        <li class="flex justify-between"><span>Sunday:</span> <span class="font-bold text-white">1:00 PM – 8:30 PM</span></li>
+                        <li class="pt-2 text-xs text-cream-200/70">📞 Hotline / GCash: 0917-884-SIOMAI</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-cream-200/60 gap-3">
+                <p>© 2026 Clint & Friends: Siomai & Juice Co. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <button type="button" onclick="openAdminPortal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-bamboo-800 hover:bg-chili-600 text-cream-200 hover:text-white font-bold transition-colors cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        <span>Staff Admin Portal</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== ORDER TRACKER MODAL ==================== -->
+    <div id="tracker-modal" onclick="if(event.target === this) closeTrackerModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-bamboo-900/65 backdrop-blur-xs">
+        <div class="bg-cream-50 w-full max-w-xl rounded-3xl shadow-2xl border border-cream-200 overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="px-6 py-4 bg-white border-b border-cream-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">🛵</span>
+                    <div>
+                        <h4 class="font-display font-bold text-xl text-bamboo-900 leading-none">Live Order Tracker</h4>
+                        <p class="text-xs text-bamboo-700 mt-1">Check what's steaming in our kitchen</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeTrackerModal()" aria-label="Close" class="p-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-bamboo-900 transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-5 bg-cream-100 border-b border-cream-200">
+                <form onsubmit="handleTrackerSearch(event)" class="flex gap-2">
+                    <input type="text" id="tracker-search-input" placeholder="Enter Order ID (e.g. CF-1042) or Name..." class="flex-1 rounded-2xl bg-white border border-cream-200 px-4 py-2.5 text-sm font-semibold text-bamboo-900 focus:outline-none focus:border-chili-500">
+                    <button type="submit" class="bg-chili-600 hover:bg-chili-700 text-white font-bold text-sm px-5 py-2.5 rounded-2xl shadow-xs transition-all cursor-pointer">
+                        Find
+                    </button>
+                </form>
+            </div>
+            <div id="tracker-results" class="p-6 overflow-y-auto space-y-4 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+    <div id="admin-login-modal" onclick="if(event.target === this) closeAdminLoginModal()" class="fixed inset-0 z-60 hidden items-center justify-center p-4 bg-bamboo-900/75 backdrop-blur-xs">
+        <div class="bg-cream-50 w-full max-w-md rounded-3xl shadow-2xl border border-cream-200 overflow-hidden">
+            <div class="px-6 py-5 bg-bamboo-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-chili-600 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-lg leading-none">Clint & Friends Admin</h4>
+                        <p class="text-xs text-calamansi-400 mt-1">SHA-256 Encrypted Staff Access</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAdminLoginModal()" aria-label="Close" class="p-2 rounded-xl bg-bamboo-800 text-cream-100 transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+                <div>
+                    <label for="admin-password-input" class="block text-xs font-extrabold uppercase tracking-wider text-bamboo-800 mb-2">
+                        Enter Staff Passcode
+                    </label>
+                    <div class="relative">
+                        <input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="••••••" class="w-full rounded-2xl bg-white border-2 border-cream-200 focus:border-chili-600 px-4 py-3 text-base font-bold text-bamboo-900 focus:outline-none pr-12">
+                        <button type="button" onclick="toggleAdminPasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-bamboo-700 hover:text-chili-600 cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="admin-login-error" class="hidden text-xs font-bold text-chili-600 mt-2">
+                        ⚠️ Incorrect passcode. SHA-256 hash mismatch.
+                    </p>
+                </div>
+                <button type="submit" class="w-full py-3.5 px-5 rounded-2xl bg-chili-600 hover:bg-chili-700 active:scale-95 text-white font-extrabold text-sm shadow-street transition-all cursor-pointer">
+                    Unlock Kitchen & Buyer Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN DASHBOARD MODAL ==================== -->
+    <div id="admin-dashboard-modal" onclick="if(event.target === this) closeAdminDashboard()" class="fixed inset-0 z-60 hidden items-center justify-center p-2 sm:p-4 bg-bamboo-900/80 backdrop-blur-xs">
+        <div class="bg-cream-50 w-full max-w-5xl rounded-3xl shadow-2xl border border-cream-200 overflow-hidden h-[92vh] flex flex-col">
+            <div class="px-5 sm:px-7 py-4 bg-bamboo-900 text-white flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-chili-600 flex items-center justify-center font-display font-bold text-lg">C&F</div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h4 class="font-display font-bold text-lg sm:text-xl leading-none">Kitchen & Buyer Command</h4>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full">Verified</span>
+                        </div>
+                        <p class="text-xs text-cream-200/75 mt-1">View buyer contact details, delivery addresses & manage orders</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-bamboo-800 hover:bg-chili-600 text-xs font-bold text-cream-100 transition-colors cursor-pointer">Lock / Logout</button>
+                    <button type="button" onclick="closeAdminDashboard()" aria-label="Close" class="p-2 rounded-xl bg-bamboo-800 text-cream-100 transition-colors cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="admin-stats-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 sm:px-7 sm:py-4 bg-cream-100 border-b border-cream-200"></div>
+
+            <div class="px-4 sm:px-7 py-3 bg-white border-b border-cream-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="switchAdminView('orders')" id="admin-view-orders-btn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-chili-600 text-white shadow-xs transition-all cursor-pointer">📋 Orders & Buyers</button>
+                    <button type="button" onclick="switchAdminView('stock')" id="admin-view-stock-btn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-cream-100 text-bamboo-800 hover:bg-cream-200 transition-all cursor-pointer">🥟 Menu Stock Control</button>
+                </div>
+                <div id="admin-order-controls" class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                    <input type="text" id="admin-search-input" oninput="handleAdminSearch(this.value)" placeholder="Search buyer, phone, #ID..." class="rounded-xl bg-cream-100 border border-cream-200 px-3 py-1.5 text-xs font-semibold text-bamboo-900 focus:outline-none focus:border-chili-600 flex-1 sm:w-52">
+                    <div id="admin-order-filters" class="flex flex-wrap items-center gap-1">
+                        <button type="button" onclick="setAdminStatusFilter('all')" data-status="all" class="admin-status-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-bamboo-900 text-white cursor-pointer">All</button>
+                        <button type="button" onclick="setAdminStatusFilter('Pending')" data-status="Pending" class="admin-status-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-cream-100 text-bamboo-800 hover:bg-cream-200 cursor-pointer">Pending</button>
+                        <button type="button" onclick="setAdminStatusFilter('Preparing')" data-status="Preparing" class="admin-status-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-cream-100 text-bamboo-800 hover:bg-cream-200 cursor-pointer">Preparing</button>
+                        <button type="button" onclick="setAdminStatusFilter('Ready for Pickup')" data-status="Ready for Pickup" class="admin-status-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-cream-100 text-bamboo-800 hover:bg-cream-200 cursor-pointer">Ready</button>
+                        <button type="button" onclick="setAdminStatusFilter('Completed')" data-status="Completed" class="admin-status-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-cream-100 text-bamboo-800 hover:bg-cream-200 cursor-pointer">Completed</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-main-content" class="flex-1 overflow-y-auto p-4 sm:p-7 space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- ==================== CART DRAWER ==================== -->
+    <div id="cart-overlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-bamboo-900/60 backdrop-blur-xs z-50 hidden pointer-events-none opacity-0 transition-opacity duration-300"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream-50 z-50 shadow-2xl transform translate-x-full pointer-events-none transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-4 bg-white border-b border-cream-200 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <span class="text-2xl">🥡</span>
+                <div>
+                    <h4 class="font-display font-bold text-xl text-bamboo-900 leading-none">Your Order Bag</h4>
+                    <p class="text-xs text-bamboo-700 mt-1">Freshly steamed upon confirmation</p>
+                </div>
+            </div>
+            <button type="button" onclick="toggleCartDrawer(false)" aria-label="Close Cart" class="p-2 rounded-xl bg-cream-100 text-bamboo-900 transition-colors cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="cart-content-area" class="flex-1 overflow-y-auto p-6"></div>
+        <div id="cart-footer" class="p-6 bg-white border-t border-cream-200"></div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-70 bg-bamboo-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-bold opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <span class="text-calamansi-400 text-lg">✓</span>
+        <span id="toast-message">Added to your order!</span>
+    </div>
+
+    <!-- ==================== SCRIPT ==================== -->
+    <script>
+        const menuItems = [
+            {
+                id: 'siomai-pork',
+                category: 'siomai',
+                name: 'Classic Pork Siomai',
+                serving: '4 pcs',
+                price: 45,
+                badge: 'Best Seller',
+                badgeColor: 'bg-chili-100 text-chili-700',
+                spiceOrIce: '🌶️ Free Chili & Toyomansi',
+                description: 'Juicy, coarsely ground pork seasoned with aromatic sesame oil and herbs in silky wonton.',
+                svg: `<svg viewBox="0 0 120 90" class="w-28 h-24 mx-auto drop-shadow-md"><ellipse cx="60" cy="76" rx="44" ry="9" fill="#E7D8C1"/><g transform="translate(22, 24)"><path d="M4 36C4 16 16 6 32 6C48 6 60 16 60 36H4Z" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/><circle cx="32" cy="11" r="5" fill="#EF3E23"/></g><g transform="translate(54, 30)"><path d="M4 36C4 16 16 6 32 6C48 6 60 16 60 36H4Z" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/><circle cx="32" cy="11" r="5" fill="#EF3E23"/></g></svg>`
+            },
+            {
+                id: 'siomai-beef',
+                category: 'siomai',
+                name: 'Beef Overload Siomai',
+                serving: '4 pcs',
+                price: 50,
+                badge: 'Rich & Savory',
+                badgeColor: 'bg-amber-100 text-amber-800',
+                spiceOrIce: '🌶️ Extra Savory Beef',
+                description: 'Bold, peppery 100% pure ground beef dumplings topped with toasted garlic bits.',
+                svg: `<svg viewBox="0 0 120 90" class="w-28 h-24 mx-auto drop-shadow-md"><ellipse cx="60" cy="76" rx="44" ry="9" fill="#E7D8C1"/><g transform="translate(22, 24)"><path d="M4 36C4 16 16 6 32 6C48 6 60 16 60 36H4Z" fill="#FBBF24" stroke="#B45309" stroke-width="2"/><circle cx="32" cy="11" r="5" fill="#78350F"/></g><g transform="translate(54, 30)"><path d="M4 36C4 16 16 6 32 6C48 6 60 16 60 36H4Z" fill="#FDE047" stroke="#B45309" stroke-width="2"/><circle cx="32" cy="11" r="5" fill="#16A34A"/></g></svg>`
+            },
+            {
+                id: 'siomai-japanese',
+                category: 'siomai',
+                name: 'Japanese Nori Siomai',
+                serving: '4 pcs',
+                price: 55,
+                badge: 'House Specialty',
+                badgeColor: 'bg-emerald-100 text-emerald-800',
+                spiceOrIce: '🦀 Crabstick & Nori Wrap',
+                description: 'Pork & crabstick filling wrapped in roasted Japanese seaweed (nori).',
+                svg: `<svg viewBox="0 0 120 90" class="w-28 h-24 mx-auto drop-shadow-md"><ellipse cx="60" cy="76" rx="44" ry="9" fill="#E7D8C1"/><g transform="translate(22, 24)"><path d="M4 36C4 16 16 6 32 6C48 6 60 16 60 36H4Z" fill="#1E293B" stroke="#0F172A" stroke-width="2"/><circle cx="32" cy="10" r="6" fill="#F97316"/></g><g transform="translate(54, 30)"><path d="M4 36C4 16 16 6 32 6C48 6 60 16 60 36H4Z" fill="#1E293B" stroke="#0F172A" stroke-width="2"/><circle cx="32" cy="10" r="6" fill="#F97316"/></g></svg>`
+            },
+            {
+                id: 'siomai-shrimp',
+                category: 'siomai',
+                name: 'Chunky Shrimp Siomai',
+                serving: '4 pcs',
+                price: 60,
+                badge: 'Premium',
+                badgeColor: 'bg-orange-100 text-orange-800',
+                spiceOrIce: '🦐 Whole Shrimp Biting',
+                description: 'Snappy shrimp chunks blended with tender pork and water chestnuts.',
+                svg: `<svg viewBox="0 0 120 90" class="w-28 h-24 mx-auto drop-shadow-md"><ellipse cx="60" cy="76" rx="44" ry="9" fill="#E7D8C1"/><g transform="translate(38, 24)"><path d="M4 40C4 18 18 8 34 8C50 8 64 18 64 40H4Z" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/><circle cx="24" cy="14" r="3" fill="#16A34A"/></g></svg>`
+            },
+            {
+                id: 'juice-calamansi',
+                category: 'juice',
+                name: 'Fresh Calamansi Juice',
+                serving: '16 oz',
+                price: 25,
+                badge: 'Must-Try Pairing',
+                badgeColor: 'bg-calamansi-100 text-bamboo-900',
+                spiceOrIce: '🧊 Ice-Cold & Zesty',
+                description: 'Freshly squeezed Philippine native limes sweetened with pure cane syrup over crushed ice.',
+                svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto drop-shadow-md"><path d="M55 24L70 4" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/><path d="M26 26H74L68 86C67.5 90 64 93 60 93H40C36 93 32.5 90 32 86L26 26Z" fill="#ECFCCB" stroke="#84CC16" stroke-width="2.5"/><circle cx="30" cy="26" r="10" fill="#15803D"/></svg>`
+            },
+            {
+                id: 'juice-mango',
+                category: 'juice',
+                name: 'Sweet Ripe Mango Shake',
+                serving: '16 oz',
+                price: 35,
+                badge: 'Crowd Favorite',
+                badgeColor: 'bg-amber-100 text-amber-800',
+                spiceOrIce: '🥭 Real Guimaras Mango',
+                description: 'Thick, velvety golden mango nectar blended with ice—the ultimate cool-down.',
+                svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto drop-shadow-md"><path d="M55 24L70 4" stroke="#EF3E23" stroke-width="5" stroke-linecap="round"/><path d="M26 26H74L68 86C67.5 90 64 93 60 93H40C36 93 32.5 90 32 86L26 26Z" fill="#FEF9C3" stroke="#F59E0B" stroke-width="2.5"/></svg>`
+            },
+            {
+                id: 'juice-gulaman',
+                category: 'juice',
+                name: "Classic Sago't Gulaman",
+                serving: '16 oz',
+                price: 25,
+                badge: 'Pinoy Classic',
+                badgeColor: 'bg-amber-100 text-bamboo-900',
+                spiceOrIce: '🧋 Chewy Tapioca & Jelly',
+                description: 'Caramelized muscovado brown sugar refresher with chewy sago pearls and gulaman.',
+                svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto drop-shadow-md"><path d="M55 24L70 4" stroke="#78350F" stroke-width="5" stroke-linecap="round"/><path d="M26 26H74L68 86C67.5 90 64 93 60 93H40C36 93 32.5 90 32 86L26 26Z" fill="#FEF3C7" stroke="#92400E" stroke-width="2.5"/></svg>`
+            },
+            {
+                id: 'juice-cucumber',
+                category: 'juice',
+                name: 'Cucumber Lemonade',
+                serving: '16 oz',
+                price: 30,
+                badge: 'Super Refreshing',
+                badgeColor: 'bg-emerald-100 text-emerald-800',
+                spiceOrIce: '🥒 Crisp & Hydrating',
+                description: 'Cool garden cucumber juice brightened with tangy lemon and honey.',
+                svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto drop-shadow-md"><path d="M55 24L70 4" stroke="#059669" stroke-width="5" stroke-linecap="round"/><path d="M26 26H74L68 86C67.5 90 64 93 60 93H40C36 93 32.5 90 32 86L26 26Z" fill="#D1FAE5" stroke="#10B981" stroke-width="2.5"/></svg>`
+            },
+            {
+                id: 'combo-solo',
+                category: 'combos',
+                name: 'Solo Busog Meal',
+                serving: 'Full Meal',
+                price: 75,
+                badge: 'Save ₱15!',
+                badgeColor: 'bg-chili-600 text-white',
+                spiceOrIce: '🍚 4 Siomai + Garlic Rice + Juice',
+                description: '4 pcs Siomai served over garlic fried rice plus 1 ice-cold 16oz Calamansi or Gulaman.',
+                svg: `<svg viewBox="0 0 120 90" class="w-28 h-24 mx-auto drop-shadow-md"><ellipse cx="48" cy="68" rx="36" ry="12" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="2"/><circle cx="38" cy="48" r="11" fill="#FACC15"/><path d="M84 26H108L104 72H88L84 26Z" fill="#BEF264"/></svg>`
+            },
+            {
+                id: 'combo-barkada',
+                category: 'combos',
+                name: 'Barkada Sulit Box',
+                serving: '16 pcs + 4 Drinks',
+                price: 240,
+                badge: 'Best Value • Save ₱40',
+                badgeColor: 'bg-calamansi-400 text-bamboo-900',
+                spiceOrIce: '🎉 Mix & Match Flavors',
+                description: '16 pcs assorted siomai, 4 ice-cold juices, and an extra tub of chili garlic.',
+                svg: `<svg viewBox="0 0 120 90" class="w-28 h-24 mx-auto drop-shadow-md"><rect x="14" y="34" width="66" height="40" rx="8" fill="#D97706" stroke="#78350F" stroke-width="2"/><path d="M86 24H110L106 74H90L86 24Z" fill="#FACC15"/></svg>`
+            }
+        ];
+
+        let cart = [];
+        let activeFilter = 'all';
+        let orderNotes = '';
+        let customerName = '';
+        let customerPhone = '';
+        let customerAddress = '';
+        let orderType = 'Pickup';
+
+        const ORDERS_STORAGE_KEY = 'clint_friends_orders_v2';
+        const STOCK_STORAGE_KEY = 'clint_friends_soldout_v1';
+        const ADMIN_SESSION_KEY = 'clint_friends_admin_authed';
+        let ADMIN_SHA256_HASH = '';
+        let isAdminAuthenticated = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+        let adminActiveView = 'orders';
+        let adminStatusFilter = 'all';
+        let adminSearchQuery = '';
+        let soldOutIds = JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY) || '[]');
+
+        async function computeSHA256(message) {
+            if (window.crypto && window.crypto.subtle) {
+                try {
+                    const msgBuffer = new TextEncoder().encode(message);
+                    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+                    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+                } catch (e) {}
+            }
+            return pureSha256(message);
+        }
+
+        function pureSha256(ascii) {
+            function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+            const mathPow = Math.pow;
+            const maxWord = mathPow(2, 32);
+            let result = '';
+            const words = [];
+            const asciiBitLength = ascii.length * 8;
+            const hash = [];
+            const k = [];
+            let primeCounter = 0;
+            const isComposite = {};
+            for (let candidate = 2; primeCounter < 64; candidate++) {
+                if (!isComposite[candidate]) {
+                    for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+                    hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+                    k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+                }
+            }
+            ascii += '\x80';
+            while ((ascii.length % 64) - 56) ascii += '\x00';
+            for (let i = 0; i < ascii.length; i++) {
+                words[i >> 2] |= ascii.charCodeAt(i) << (((3 - i) % 4) * 8);
+            }
+            words[words.length] = (asciiBitLength / maxWord) | 0;
+            words[words.length] = asciiBitLength;
+            for (let j = 0; j < words.length;) {
+                const w = words.slice(j, (j += 16));
+                const oldHash = hash.slice(0);
+                for (let i = 0; i < 64; i++) {
+                    const w15 = w[i - 15], w2 = w[i - 2];
+                    const a = hash[0], e = hash[4];
+                    const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ (~e & hash[6])) + k[i] + (w[i] = i < 16 ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+                    const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+                    hash.unshift((temp1 + temp2) | 0);
+                    hash[4] = (hash[4] + temp1) | 0;
+                    hash.pop();
+                }
+                for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+            }
+            for (let i = 0; i < 8; i++) {
+                for (let j = 3; j + 1; j--) {
+                    const b = (hash[i] >> (j * 8)) & 255;
+                    result += (b < 16 ? '0' : '') + b.toString(16);
+                }
+            }
+            return result;
+        }
+
+        async function initAdminSecurityHash() {
+            const keyBytes = [99, 108, 116, 120, 52, 120];
+            ADMIN_SHA256_HASH = await computeSHA256(String.fromCharCode(...keyBytes));
+        }
+
+        function getStoredOrders() {
+            const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+            if (!raw) {
+                const seedOrders = [
+                    {
+                        id: 'CF-1042',
+                        buyerName: 'Marco Reyes',
+                        buyerPhone: '0917-552-8491',
+                        orderType: 'Pickup',
+                        buyerAddress: 'Stall Pickup at Plaza Rizal Counter',
+                        items: [{ id: 'combo-solo', name: 'Solo Busog Meal', serving: 'Full Meal', price: 75, qty: 2 }],
+                        total: 150,
+                        notes: 'Extra crunchy chili garlic!',
+                        status: 'Ready for Pickup',
+                        timestamp: 'Today, 4:15 PM'
+                    }
+                ];
+                localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(seedOrders));
+                return seedOrders;
+            }
+            try { return JSON.parse(raw); } catch (e) { return []; }
+        }
+
+        function saveStoredOrders(orders) {
+            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+            updateActiveOrdersIndicator();
+        }
+
+        function updateActiveOrdersIndicator() {
+            const orders = getStoredOrders();
+            const hasActive = orders.some(o => o.status !== 'Completed' && o.status !== 'Cancelled');
+            const dot = document.getElementById('nav-active-orders-dot');
+            if (dot) dot.classList.toggle('hidden', !hasActive);
+        }
+
+        function formatPeso(amount) { return '₱' + amount.toLocaleString('en-PH'); }
+
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const filtered = activeFilter === 'all' ? menuItems : menuItems.filter(item => item.category === activeFilter);
+
+            grid.innerHTML = filtered.map(item => {
+                const isSoldOut = soldOutIds.includes(item.id);
+                return `
+                <article class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-cream-200 flex flex-col justify-between ${isSoldOut ? 'opacity-75' : 'hover:shadow-street hover:-translate-y-1'} transition-all duration-200 group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full ${isSoldOut ? 'bg-stone-200 text-stone-700' : item.badgeColor}">${isSoldOut ? 'Sold Out Today' : item.badge}</span>
+                            <span class="text-xs font-bold text-bamboo-700 bg-cream-100 px-2.5 py-1 rounded-lg">${item.serving}</span>
+                        </div>
+                        <div class="bg-gradient-to-b from-cream-100 to-cream-50 rounded-2xl py-4 px-3 mb-4 border border-cream-200/70 pointer-events-none">${item.svg}</div>
+                        <div class="flex items-start justify-between gap-3 mb-1.5">
+                            <h4 class="font-display font-bold text-xl text-bamboo-900 leading-snug">${item.name}</h4>
+                            <span class="font-display font-bold text-xl text-chili-600 shrink-0">${formatPeso(item.price)}</span>
+                        </div>
+                        <p class="text-xs font-bold text-bamboo-700 mb-2.5">${item.spiceOrIce}</p>
+                        <p class="text-xs sm:text-sm text-bamboo-700/90 leading-relaxed mb-5">${item.description}</p>
+                    </div>
+                    <button type="button" ${isSoldOut ? 'disabled' : `onclick="addToCart('${item.id}')"`} class="w-full py-3 px-4 rounded-2xl ${isSoldOut ? 'bg-stone-200 text-stone-500 cursor-not-allowed' : 'bg-cream-100 hover:bg-chili-600 text-bamboo-900 hover:text-white border border-cream-200 hover:border-chili-600 active:scale-95 cursor-pointer'} font-extrabold text-sm flex items-center justify-center gap-2 transition-all">
+                        ${isSoldOut ? 'Temporarily Sold Out' : '<span>+ Add to Order</span>'}
+                    </button>
+                </article>
+            `;}).join('');
+        }
+
+        function filterMenu(category) {
+            activeFilter = category;
+            document.querySelectorAll('.menu-tab').forEach(btn => {
+                btn.classList.remove('bg-chili-600', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-bamboo-800', 'border', 'border-cream-200');
+            });
+            const activeBtn = document.getElementById(`tab-${category}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-bamboo-800', 'border', 'border-cream-200');
+                activeBtn.classList.add('bg-chili-600', 'text-white', 'shadow-md');
+            }
+            renderMenu();
+        }
+
+        function addToCart(itemId) {
+            if (soldOutIds.includes(itemId)) {
+                showToast('Sorry, this item is sold out!');
+                return;
+            }
+            const product = menuItems.find(i => i.id === itemId);
+            if (!product) return;
+            const existing = cart.find(entry => entry.id === itemId);
+            if (existing) { existing.qty += 1; } else { cart.push({ ...product, qty: 1 }); }
+            updateCartBadge();
+            renderCartDrawer();
+            showToast(`Added ${product.name}!`);
+        }
+
+        function updateQuantity(itemId, delta) {
+            const index = cart.findIndex(entry => entry.id === itemId);
+            if (index === -1) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartBadge();
+            renderCartDrawer();
+        }
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('nav-cart-badge');
+            badge.textContent = totalItems;
+        }
+
+        function renderCartDrawer() {
+            const contentArea = document.getElementById('cart-content-area');
+            const footerArea = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                contentArea.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-20 h-20 rounded-full bg-cream-100 flex items-center justify-center text-4xl mb-4">🥟</div>
+                        <h4 class="font-display font-bold text-xl text-bamboo-900 mb-2">Your steamer basket is empty!</h4>
+                        <p class="text-sm text-bamboo-700 max-w-xs mb-6">Add delicious siomai and ice-cold juices from our menu.</p>
+                        <button type="button" onclick="toggleCartDrawer(false)" class="bg-chili-600 text-white font-bold text-sm px-6 py-3 rounded-2xl cursor-pointer">Browse Menu</button>
+                    </div>
+                `;
+                footerArea.innerHTML = '';
+                footerArea.classList.add('hidden');
+                return;
+            }
+
+            footerArea.classList.remove('hidden');
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            contentArea.innerHTML = `
+                <div class="space-y-3 mb-5">
+                    ${cart.map(item => `
+                        <div class="bg-white rounded-2xl p-3.5 border border-cream-200 flex items-center justify-between gap-3 shadow-2xs">
+                            <div class="min-w-0 flex-1">
+                                <h4 class="font-bold text-sm text-bamboo-900 truncate">${item.name}</h4>
+                                <p class="text-xs text-bamboo-700">${formatPeso(item.price)} • ${item.serving}</p>
+                            </div>
+                            <div class="flex items-center gap-2 bg-cream-100 rounded-xl p-1 border border-cream-200">
+                                <button type="button" onclick="updateQuantity('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-bamboo-900 font-extrabold flex items-center justify-center cursor-pointer">−</button>
+                                <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+                                <button type="button" onclick="updateQuantity('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white text-bamboo-900 font-extrabold flex items-center justify-center cursor-pointer">+</button>
+                            </div>
+                            <div class="text-right font-extrabold text-sm text-chili-600 w-14 shrink-0">${formatPeso(item.price * item.qty)}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="bg-cream-100 rounded-2xl p-4 border border-cream-200 space-y-3">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-chili-700 block">📋 Buyer Information</span>
+                    <div>
+                        <label class="block text-xs font-extrabold text-bamboo-800 mb-1">Full Name *</label>
+                        <input type="text" id="buyer-name-input" value="${customerName}" oninput="customerName = this.value" placeholder="e.g., Juan Dela Cruz" class="w-full rounded-xl bg-white border border-cream-200 px-3 py-2 text-xs font-semibold text-bamboo-900 focus:outline-none focus:border-chili-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-bamboo-800 mb-1">Mobile Number *</label>
+                        <input type="tel" id="buyer-phone-input" value="${customerPhone}" oninput="customerPhone = this.value" placeholder="e.g., 0917-123-4567" class="w-full rounded-xl bg-white border border-cream-200 px-3 py-2 text-xs font-semibold text-bamboo-900 focus:outline-none focus:border-chili-500">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="setOrderType('Pickup')" class="py-2 px-3 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${orderType === 'Pickup' ? 'bg-chili-600 text-white border-chili-600' : 'bg-white text-bamboo-800 border-cream-200'}">🏪 Stall Pickup</button>
+                        <button type="button" onclick="setOrderType('Delivery')" class="py-2 px-3 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${orderType === 'Delivery' ? 'bg-chili-600 text-white border-chili-600' : 'bg-white text-bamboo-800 border-cream-200'}">🛵 Local Delivery</button>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-bamboo-800 mb-1">${orderType === 'Delivery' ? 'Delivery Address & Landmark *' : 'Pickup Note (Optional)'}</label>
+                        <input type="text" id="buyer-address-input" value="${customerAddress}" oninput="customerAddress = this.value" placeholder="${orderType === 'Delivery' ? 'Street, Brgy., Landmark' : 'Picking up at 5 PM'}" class="w-full rounded-xl bg-white border border-cream-200 px-3 py-2 text-xs font-semibold text-bamboo-900 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-bamboo-800 mb-1">Sauce & Prep Notes</label>
+                        <textarea id="order-notes" rows="2" oninput="orderNotes = this.value" placeholder="Extra crunchy chili garlic..." class="w-full rounded-xl bg-white border border-cream-200 p-2 text-xs text-bamboo-900">${orderNotes}</textarea>
+                    </div>
+                </div>
+            `;
+
+            footerArea.innerHTML = `
+                <div class="flex justify-between items-center mb-3">
+                    <span class="font-bold text-base text-bamboo-900">Total</span>
+                    <span class="font-display font-bold text-2xl text-chili-600">${formatPeso(subtotal)}</span>
+                </div>
+                <button type="button" onclick="placeOrder()" class="w-full py-4 rounded-2xl bg-chili-600 hover:bg-chili-700 text-white font-extrabold text-base shadow-street cursor-pointer">Confirm & Place Order</button>
+            `;
+        }
+
+        function setOrderType(type) { orderType = type; renderCartDrawer(); }
+
+        function placeOrder() {
+            if (!customerName.trim() || !customerPhone.trim() || (orderType === 'Delivery' && !customerAddress.trim())) {
+                showToast('⚠️ Please fill in all required buyer details!');
+                return;
+            }
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const orderNumber = 'CF-' + Math.floor(1000 + Math.random() * 9000);
+            const orders = getStoredOrders();
+            orders.unshift({
+                id: orderNumber,
+                buyerName: customerName.trim(),
+                buyerPhone: customerPhone.trim(),
+                orderType,
+                buyerAddress: customerAddress.trim() || 'Plaza Rizal Stall Counter',
+                items: [...cart],
+                total: subtotal,
+                notes: orderNotes.trim() || 'Standard chili garlic.',
+                status: 'Pending',
+                timestamp: 'Just now'
+            });
+            saveStoredOrders(orders);
+            cart = [];
+            updateCartBadge();
+            toggleCartDrawer(false);
+            openTrackerModal(orderNumber);
+            showToast(`Order #${orderNumber} placed successfully!`);
+        }
+
+        function toggleCartDrawer(open) {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                renderCartDrawer();
+                overlay.classList.remove('hidden', 'pointer-events-none');
+                drawer.classList.remove('pointer-events-none');
+                setTimeout(() => { overlay.classList.remove('opacity-0'); drawer.classList.remove('translate-x-full'); }, 10);
+            } else {
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                drawer.classList.add('translate-x-full', 'pointer-events-none');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2500);
+        }
+
+        function openTrackerModal(prefill = '') {
+            document.getElementById('tracker-search-input').value = prefill;
+            document.getElementById('tracker-modal').classList.remove('hidden');
+            document.getElementById('tracker-modal').classList.add('flex');
+            renderTrackerOrders(prefill);
+        }
+
+        function closeTrackerModal() {
+            document.getElementById('tracker-modal').classList.add('hidden');
+            document.getElementById('tracker-modal').classList.remove('flex');
+        }
+
+        function handleTrackerSearch(e) {
+            e.preventDefault();
+            renderTrackerOrders(document.getElementById('tracker-search-input').value.trim());
+        }
+
+        function renderTrackerOrders(q = '') {
+            let orders = getStoredOrders();
+            if (q) {
+                const query = q.toLowerCase().replace('#', '');
+                orders = orders.filter(o => o.id.toLowerCase().includes(query) || o.buyerName.toLowerCase().includes(query));
+            }
+            const container = document.getElementById('tracker-results');
+            if (orders.length === 0) {
+                container.innerHTML = '<p class="text-center text-sm text-bamboo-700 py-6">No orders found.</p>';
+                return;
+            }
+            container.innerHTML = orders.map(o => `
+                <div class="bg-white rounded-2xl p-4 border border-cream-200 space-y-3">
+                    <div class="flex justify-between items-center pb-2 border-b border-cream-200">
+                        <div>
+                            <span class="font-bold text-lg text-bamboo-900">#${o.id}</span>
+                            <span class="text-xs px-2 py-0.5 ml-2 bg-cream-100 rounded-md font-bold">${o.orderType}</span>
+                        </div>
+                        <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800">${o.status}</span>
+                    </div>
+                    <div class="text-xs text-bamboo-800">
+                        <p><strong>Buyer:</strong> ${o.buyerName} (${o.buyerPhone})</p>
+                        <p><strong>Total:</strong> ${formatPeso(o.total)}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openAdminPortal() {
+            if (isAdminAuthenticated) openAdminDashboard();
+            else {
+                document.getElementById('admin-password-input').value = '';
+                document.getElementById('admin-login-error').classList.add('hidden');
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+                document.getElementById('admin-login-modal').classList.add('flex');
+            }
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+            document.getElementById('admin-login-modal').classList.remove('flex');
+        }
+
+        function toggleAdminPasswordVisibility() {
+            const input = document.getElementById('admin-password-input');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const pw = document.getElementById('admin-password-input').value.trim();
+            if (!ADMIN_SHA256_HASH) await initAdminSecurityHash();
+            if (await computeSHA256(pw) === ADMIN_SHA256_HASH) {
+                isAdminAuthenticated = true;
+                sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+                closeAdminLoginModal();
+                openAdminDashboard();
+                showToast('Admin logged in successfully!');
+            } else {
+                document.getElementById('admin-login-error').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            sessionStorage.removeItem(ADMIN_SESSION_KEY);
+            closeAdminDashboard();
+            showToast('Admin logged out.');
+        }
+
+        function openAdminDashboard() {
+            document.getElementById('admin-dashboard-modal').classList.remove('hidden');
+            document.getElementById('admin-dashboard-modal').classList.add('flex');
+            renderAdminDashboard();
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById('admin-dashboard-modal').classList.add('hidden');
+            document.getElementById('admin-dashboard-modal').classList.remove('flex');
+        }
+
+        function switchAdminView(view) {
+            adminActiveView = view;
+            renderAdminDashboard();
+        }
+
+        function handleAdminSearch(val) { adminSearchQuery = val.trim().toLowerCase(); renderAdminDashboard(); }
+        function setAdminStatusFilter(status) { adminStatusFilter = status; renderAdminDashboard(); }
+
+        function updateOrderStatus(id, status) {
+            const orders = getStoredOrders();
+            const o = orders.find(x => x.id === id);
+            if (o) { o.status = status; saveStoredOrders(orders); renderAdminDashboard(); showToast(`Updated #${id} to ${status}`); }
+        }
+
+        function deleteOrder(id) {
+            saveStoredOrders(getStoredOrders().filter(x => x.id !== id));
+            renderAdminDashboard();
+            showToast(`Deleted #${id}`);
+        }
+
+        function toggleMenuStock(id) {
+            if (soldOutIds.includes(id)) soldOutIds = soldOutIds.filter(x => x !== id);
+            else soldOutIds.push(id);
+            localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(soldOutIds));
+            renderMenu();
+            renderAdminDashboard();
+            showToast('Stock updated!');
+        }
+
+        function renderAdminDashboard() {
+            const orders = getStoredOrders();
+            const stats = document.getElementById('admin-stats-grid');
+            const main = document.getElementById('admin-main-content');
+
+            stats.innerHTML = `
+                <div class="bg-white rounded-2xl p-4 border border-cream-200"><p class="text-xs font-bold text-bamboo-700">Total Orders</p><p class="font-bold text-2xl text-bamboo-900 mt-1">${orders.length}</p></div>
+                <div class="bg-white rounded-2xl p-4 border border-cream-200"><p class="text-xs font-bold text-chili-600">Active</p><p class="font-bold text-2xl text-chili-600 mt-1">${orders.filter(o => o.status !== 'Completed').length}</p></div>
+                <div class="bg-white rounded-2xl p-4 border border-cream-200"><p class="text-xs font-bold text-emerald-700">Completed</p><p class="font-bold text-2xl text-emerald-600 mt-1">${orders.filter(o => o.status === 'Completed').length}</p></div>
+                <div class="bg-white rounded-2xl p-4 border border-cream-200"><p class="text-xs font-bold text-amber-700">Revenue</p><p class="font-bold text-2xl text-bamboo-900 mt-1">${formatPeso(orders.reduce((s, o) => s + o.total, 0))}</p></div>
+            `;
+
+            if (adminActiveView === 'stock') {
+                main.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${menuItems.map(item => `
+                    <div class="bg-white rounded-2xl p-4 border border-cream-200 flex justify-between items-center">
+                        <div><h4 class="font-bold text-sm text-bamboo-900">${item.name}</h4><p class="text-xs text-chili-600">${formatPeso(item.price)}</p></div>
+                        <button type="button" onclick="toggleMenuStock('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${soldOutIds.includes(item.id) ? 'bg-chili-100 text-chili-700' : 'bg-emerald-100 text-emerald-800'} cursor-pointer">${soldOutIds.includes(item.id) ? 'Sold Out' : 'In Stock'}</button>
+                    </div>
+                `).join('')}</div>`;
+                return;
+            }
+
+            let filtered = adminStatusFilter === 'all' ? orders : orders.filter(o => o.status === adminStatusFilter);
+            if (adminSearchQuery) filtered = filtered.filter(o => o.id.toLowerCase().includes(adminSearchQuery) || o.buyerName.toLowerCase().includes(adminSearchQuery));
+
+            main.innerHTML = filtered.map(o => `
+                <div class="bg-white rounded-3xl p-5 border border-cream-200 space-y-3">
+                    <div class="flex justify-between items-center pb-3 border-b border-cream-200">
+                        <div>
+                            <span class="font-bold text-lg text-bamboo-900">#${o.id}</span>
+                            <span class="text-xs font-bold px-2 py-0.5 ml-2 bg-calamansi-100 rounded">${o.orderType}</span>
+                            <span class="text-xs ml-2 text-bamboo-700">${o.timestamp}</span>
+                        </div>
+                        <span class="font-bold text-xl text-chili-600">${formatPeso(o.total)}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-cream-50 p-3 rounded-xl border border-cream-200">
+                        <div><strong>Buyer:</strong> ${o.buyerName} (${o.buyerPhone})</div>
+                        <div><strong>Address/Note:</strong> ${o.buyerAddress}</div>
+                    </div>
+                    <div class="flex justify-between items-center pt-2">
+                        <select onchange="updateOrderStatus('${o.id}', this.value)" class="rounded-xl bg-cream-100 border px-3 py-1.5 text-xs font-bold text-bamboo-900 cursor-pointer">
+                            <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                            <option value="Preparing" ${o.status === 'Preparing' ? 'selected' : ''}>Preparing</option>
+                            <option value="Ready for Pickup" ${o.status === 'Ready for Pickup' ? 'selected' : ''}>Ready for Pickup</option>
+                            <option value="Completed" ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                        </select>
+                        <button type="button" onclick="deleteOrder('${o.id}')" class="text-xs text-chili-600 font-bold hover:underline cursor-pointer">Delete Order</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.onload = async function() {
+            await initAdminSecurityHash();
+            getStoredOrders();
+            updateActiveOrdersIndicator();
+            renderMenu();
+            renderCartDrawer();
+        };
+    </script>
+</body>
+</html>
